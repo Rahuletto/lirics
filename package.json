@@ -32,6 +32,6 @@
     "fflate": "0.7.5",
     "satori": "0.33.5",
     "terser": "5.51.3",
-    "webpack": "5.104.1"
+    "@babel/core": "7.29.6"
   }
 }
