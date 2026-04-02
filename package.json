@@ -30,6 +30,6 @@
   },
   "overrides": {
     "fflate": "0.7.5",
-    "micromatch": "4.0.8"
+    "qs": "6.16.0"
   }
 }
