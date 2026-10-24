@@ -12,7 +12,7 @@
     "@types/spotify-web-api-node": "^5.0.11",
     "@vercel/og": "^0.6.2",
     "next": "15.5.29",
-    "next-auth": "^4.24.7",
+    "next-auth": "^4.24.15",
     "next-pwa": "^5.6.0",
     "react": "^18",
     "react-dom": "^18",
@@ -27,10 +27,5 @@
     "@types/react-dom": "^18",
     "eslint": "^8",
     "eslint-config-next": "15.5.29"
-  },
-  "overrides": {
-    "@babel/plugin-transform-modules-systemjs": "7.29.4",
-    "brace-expansion": "2.1.7",
-    "braces": "3.0.3"
   }
 }
