@@ -31,7 +31,6 @@
   "overrides": {
     "fflate": "0.7.5",
     "satori": "0.33.5",
-    "terser": "5.51.3",
-    "cookie": "0.7.0"
+    "terser": "5.51.3"
   }
 }
