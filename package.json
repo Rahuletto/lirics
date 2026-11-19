@@ -11,7 +11,7 @@
   "dependencies": {
     "@types/spotify-web-api-node": "^5.0.11",
     "@vercel/og": "^0.6.2",
-    "next": "15.5.29",
+    "next": "14.1.4",
     "next-auth": "^4.24.7",
     "next-pwa": "^5.6.0",
     "react": "^18",
@@ -26,10 +26,11 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "15.5.29"
+    "eslint-config-next": "14.1.4"
   },
   "overrides": {
-    "shell-quote": "1.9.0",
-    "flatted": "3.4.2"
+    "@next/eslint-plugin-next": {
+      "glob": "10.5.0"
+    }
   }
 }
