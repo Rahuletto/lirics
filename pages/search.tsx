@@ -3,14 +3,10 @@ import styles from "@/styles/Home.module.css";
 
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
-import { useSong } from "@/providers/SongContext";
 import Signin from "@/components/Signin";
-import NotPlaying from "@/components/NotPlaying";
-import { useKaroke, useLyrics } from "@/providers/LyricsContext";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { Song } from "@/typings/Song";
 import { PlainLyrics, SyncedLyrics } from "@/typings/Lyrics";
-import spotifyApi from "@/lib/spotify";
 
 export default function Home() {
   const router = useRouter();
@@ -31,7 +27,7 @@ export default function Home() {
           fetch(
             `/api/lyrics?track=${song.name.split(",").join("")}&artist=${
               song.artist
-            }&album=${song.album}&artist=${song.artist}`
+            }&album=${song.album}&artist=${song.artist}`,
           )
             .then((res) => res.json())
             .then((d: SyncedLyrics | PlainLyrics) => {
@@ -59,16 +55,8 @@ export default function Home() {
 
       {song && song?.image && (
         <div className="frame-bg">
-          <img
-            className="bg-color album-artwork"
-            src={song?.image}
-            alt="music cover"
-          />
-          <img
-            className="bg-black album-artwork"
-            src={song?.image}
-            alt="music cover"
-          />
+          <img className="bg-color album-artwork" src={song?.image} alt="music cover" />
+          <img className="bg-black album-artwork" src={song?.image} alt="music cover" />
         </div>
       )}
       <main className={styles.container}>
@@ -81,11 +69,7 @@ export default function Home() {
                   style={{ cursor: "pointer" }}
                   onClick={() => router.push("/share")}
                 >
-                  <img
-                    src={song.image}
-                    className={styles.image}
-                    alt="music cover"
-                  />
+                  <img src={song.image} className={styles.image} alt="music cover" />
                   <div className={styles.title}>
                     <h1>
                       {song.name && song.name.length > 18
@@ -102,10 +86,8 @@ export default function Home() {
                         <>
                           <p
                             key={i}
-                            onClick={(e) =>
-                              (e.target as any).classList.toggle("current")
-                            }
-                            style={{animationIterationCount: "infinite"}}
+                            onClick={(e) => (e.target as any).classList.toggle("current")}
+                            style={{ animationIterationCount: "infinite" }}
                             data-seconds={a.seconds}
                             className={`lyric`}
                           >

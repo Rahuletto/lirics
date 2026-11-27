@@ -1,12 +1,4 @@
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-
-import useInterval from "@/lib/useInterval";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 const UserContext = createContext<boolean>(false);
 
@@ -28,7 +20,5 @@ export function UserProvider({ children }: { children: ReactNode }) {
       });
   }, []);
 
-  return (
-    <UserContext.Provider value={premium}>{children}</UserContext.Provider>
-  );
+  return <UserContext.Provider value={premium}>{children}</UserContext.Provider>;
 }

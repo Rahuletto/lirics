@@ -25,7 +25,7 @@ export default function Home() {
   const [sharable, setSharable] = useState<number[]>([]);
 
   useEffect(() => {
-    if (!sharing && sharable.length > 6) setSharable((e) => sharable.slice(1));
+    if (!sharing && sharable.length > 6) setSharable((_e) => sharable.slice(1));
   }, [sharable]);
 
   useEffect(() => {
@@ -42,10 +42,7 @@ export default function Home() {
     setSharing(bool);
     if (bool && sharable) {
       setLyrics(
-        sharable.map(
-          (sec) =>
-            (lyrics as Lyric[]).find((obj) => obj.seconds === sec) as Lyric
-        )
+        sharable.map((sec) => (lyrics as Lyric[]).find((obj) => obj.seconds === sec) as Lyric),
       );
       setSharable([]);
     }
@@ -53,10 +50,7 @@ export default function Home() {
 
   function changeShareable(sec: number) {
     if (sharing) return;
-    if (
-      sharable[sharable.length - 1] == sec &&
-      sharable.find((a) => a == sec)
-    ) {
+    if (sharable[sharable.length - 1] == sec && sharable.find((a) => a == sec)) {
       setSharable(sharable.slice(0, sharable.length - 1));
     } else setSharable((e) => [...e, sec]);
   }
@@ -87,16 +81,8 @@ export default function Home() {
       </button>
       {song && song?.image && (
         <div className="frame-bg">
-          <img
-            className="bg-color album-artwork"
-            src={song?.image}
-            alt="music cover"
-          />
-          <img
-            className="bg-black album-artwork"
-            src={song?.image}
-            alt="music cover"
-          />
+          <img className="bg-color album-artwork" src={song?.image} alt="music cover" />
+          <img className="bg-black album-artwork" src={song?.image} alt="music cover" />
         </div>
       )}
       <main className={styles.container}>
@@ -150,9 +136,7 @@ export default function Home() {
                             <img src={song.image} className={styles.image} />
                             <div className={styles.title}>
                               <h1>
-                                {song.name.length > 18
-                                  ? song.name.slice(0, 18) + "..."
-                                  : song.name}
+                                {song.name.length > 18 ? song.name.slice(0, 18) + "..." : song.name}
                               </h1>
                               <h3>{song.artist}</h3>
                             </div>
@@ -161,10 +145,7 @@ export default function Home() {
                       </>
                     ) : (
                       <>
-                        <h3
-                          className="focus"
-                          style={{ opacity: "0.8", margin: 0, padding: 20 }}
-                        >
+                        <h3 className="focus" style={{ opacity: "0.8", margin: 0, padding: 20 }}>
                           Select a lyric to share.
                         </h3>
                       </>
@@ -192,32 +173,23 @@ export default function Home() {
                                 arrLyrics
                                   .slice(
                                     arrLyrics.findIndex(
-                                      (e) =>
-                                        e.seconds ==
-                                        sharable[sharable.length - 1]
+                                      (e) => e.seconds == sharable[sharable.length - 1],
                                     ),
                                     arrLyrics.findIndex(
-                                      (e) =>
-                                        e.seconds ==
-                                        sharable[sharable.length - 1]
-                                    ) + 2
+                                      (e) => e.seconds == sharable[sharable.length - 1],
+                                    ) + 2,
                                   )
                                   .find((e) => e.seconds == a.seconds)
                                   ? changeShareable(a.seconds)
                                   : ""
                               }
                               className={[
-                                sharable.find((e) => e == a.seconds)
-                                  ? "current lyric"
-                                  : "lyric",
+                                sharable.find((e) => e == a.seconds) ? "current lyric" : "lyric",
                                 (lyrics as Lyric[])
                                   .slice(
-                                    (lyrics as Lyric[]).findIndex(
-                                      (e) => e.seconds == sharable[0]
-                                    ),
-                                    (lyrics as Lyric[]).findIndex(
-                                      (e) => e.seconds == sharable[0]
-                                    ) + 6
+                                    (lyrics as Lyric[]).findIndex((e) => e.seconds == sharable[0]),
+                                    (lyrics as Lyric[]).findIndex((e) => e.seconds == sharable[0]) +
+                                      6,
                                   )
                                   .find((e) => e.seconds == a.seconds)
                                   ? "sharable"
