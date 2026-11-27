@@ -42,6 +42,21 @@ This can **only** be self-hosted as Spotify didnt approve my application for the
 > This is not affiliated to Spotify
 
 
+### Development tooling
+
+Linting and formatting are handled by `oxlint` and `oxfmt`:
+
+```
+npm run lint         # oxlint
+npm run lint:fix     # oxlint --fix
+npm run format       # oxfmt (formats the whole repo)
+npm run format:check # oxfmt --check
+```
+
+Configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`. The generated PWA
+service worker under `public/serviceWorker/` is excluded from linting because it is
+build output. The existing ESLint config and devDependencies are kept for compatibility.
+
 ### Screenshots
 
 Lyrics

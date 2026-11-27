@@ -25,7 +25,8 @@ export default NextAuth({
       clientSecret: process.env.SECRET as string,
       authorization: {
         params: {
-          scope: "user-read-playback-state user-read-currently-playing user-read-private user-modify-playback-state",
+          scope:
+            "user-read-playback-state user-read-currently-playing user-read-private user-modify-playback-state",
         },
       },
     }),
@@ -38,7 +39,7 @@ export default NextAuth({
 
       return session;
     },
-    async signIn({ user, account, profile }) {
+    async signIn({ account }) {
       if (account && account.provider === "spotify") {
         spotifyApi.setAccessToken(account?.access_token as string);
         spotifyApi.setRefreshToken(account?.refresh_token as string);
@@ -72,15 +73,13 @@ export default NextAuth({
               return {
                 ...token,
                 access_token: responseTokens.access_token,
-                expires_at: Math.floor(
-                  Date.now() / 1000 + (responseTokens.expires_in as number)
-                ),
-                refresh_token:
-                  responseTokens.refresh_token ?? token.refresh_token,
+                expires_at: Math.floor(Date.now() / 1000 + (responseTokens.expires_in as number)),
+                refresh_token: responseTokens.refresh_token ?? token.refresh_token,
               } as JWT;
-            } else return {
-              ...token
-            };
+            } else
+              return {
+                ...token,
+              };
           } catch (error) {
             console.error("Error refreshing access token", error);
             return {

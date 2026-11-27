@@ -1,11 +1,5 @@
-import { Karoke, Lyric, PlainLyrics, SyncedLyrics } from "@/typings/Lyrics";
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { Karoke, PlainLyrics, SyncedLyrics } from "@/typings/Lyrics";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { useSong, useTime } from "./SongContext";
 import useInterval from "@/lib/useInterval";
 
@@ -33,19 +27,17 @@ export function LyricsProvider({ children }: { children: ReactNode }) {
 
   useInterval(() => {
     if (lyric && lyric.synced) {
-      const cur = lyric.lyrics.filter(
-        (a) => currentTime >= a.seconds && currentTime <= a.seconds + 1
-      ).splice(-1)[0]
+      const cur = lyric.lyrics
+        .filter((a) => currentTime >= a.seconds && currentTime <= a.seconds + 1)
+        .splice(-1)[0];
 
       if (cur && cur.lyrics != null) {
-        const [ext, clean] = extractAndRemoveParentheses(
-          cur.lyrics == "" ? "..." : cur.lyrics
-        );
+        const [, clean] = extractAndRemoveParentheses(cur.lyrics == "" ? "..." : cur.lyrics);
         setCurrent({
           index: lyric.lyrics.findIndex((a) => a.seconds === cur.seconds),
           lyric: { seconds: cur.seconds, lyrics: clean.toString() },
         });
-      } else if(currentTime < 5) {
+      } else if (currentTime < 5) {
         setCurrent(null);
       }
     }
@@ -57,7 +49,7 @@ export function LyricsProvider({ children }: { children: ReactNode }) {
       fetch(
         `/api/lyrics?track=${song.name.split(",").join("")}&artist=${
           song.artist
-        }&album=${song.album}&artist=${song.artist}`
+        }&album=${song.album}&artist=${song.artist}`,
       )
         .then((res) => res.json())
         .then((d: SyncedLyrics | PlainLyrics) => {
@@ -72,9 +64,7 @@ export function LyricsProvider({ children }: { children: ReactNode }) {
 
   return (
     <LyricContext.Provider value={lyric}>
-      <CurrentContext.Provider value={current}>
-        {children}
-      </CurrentContext.Provider>
+      <CurrentContext.Provider value={current}>{children}</CurrentContext.Provider>
     </LyricContext.Provider>
   );
 }
