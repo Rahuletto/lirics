@@ -29,6 +29,7 @@
     "eslint-config-next": "15.5.29"
   },
   "overrides": {
-    "fflate": "0.7.5"
+    "fflate": "0.7.5",
+    "satori": "0.33.5"
   }
 }
